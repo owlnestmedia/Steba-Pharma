@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steba Pharma Pvt. Ltd. – Committed to Better Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1a4731;
+    --green-mid: #2d6a4f;
+    --green-bright: #40916c;
+    --green-light: #74c69d;
+    --green-pale: #d8f3dc;
+    --green-faint: #f0faf3;
+    --accent: #b7e4c7;
+    --white: #ffffff;
+    --off-white: #f8fdf9;
+    --text-dark: #0f2a1e;
+    --text-body: #3a5244;
+    --text-muted: #6b8f7a;
+    --shadow-sm: 0 2px 12px rgba(26,71,49,0.08);
+    --shadow-md: 0 8px 32px rgba(26,71,49,0.12);
+    --shadow-lg: 0 20px 60px rgba(26,71,49,0.15);
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-body);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 72px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(26,71,49,0.08);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: var(--shadow-md); }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px; text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--green-deep), var(--green-bright));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-icon svg { width: 22px; height: 22px; fill: white; }
+  .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--green-deep); line-height: 1.1; }
+  .nav-logo-sub { font-size: 0.65rem; font-weight: 400; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase; }
+
+  .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    color: var(--text-body); transition: color 0.2s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; right: 0; height: 2px;
+    background: var(--green-bright); border-radius: 2px;
+    transform: scaleX(0); transform-origin: center; transition: transform 0.25s;
+  }
+  .nav-links a:hover { color: var(--green-deep); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    background: var(--green-deep); color: white !important;
+    padding: 10px 22px; border-radius: 100px;
+    font-weight: 600 !important; transition: background 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--green-bright) !important; transform: translateY(-1px); }
+  .nav-cta::after { display: none !important; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--green-deep); border-radius: 2px; transition: 0.3s; }
+
+  /* ─── HERO ─── */
+  #home {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 50%, var(--green-bright) 100%);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden; padding-top: 72px;
+  }
+
+  .hero-bg-orbs {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .orb {
+    position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .orb-1 { width: 600px; height: 600px; top: -200px; right: -100px; }
+  .orb-2 { width: 400px; height: 400px; bottom: -150px; left: -100px; }
+  .orb-3 { width: 200px; height: 200px; top: 30%; left: 40%; }
+
+  /* Leaf pattern */
+  .hero-leaves {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    opacity: 0.12; pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 1200px; margin: 0 auto; padding: 80px 5%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 100px; padding: 6px 16px; margin-bottom: 28px;
+    font-size: 0.8rem; color: rgba(255,255,255,0.9); font-weight: 500; letter-spacing: 0.05em;
+  }
+  .hero-badge-dot { width: 7px; height: 7px; background: #74c69d; border-radius: 50%; animation: pulse 2s infinite; }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 700; color: white; line-height: 1.15; margin-bottom: 20px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-title em { font-style: normal; color: var(--green-light); }
+
+  .hero-desc {
+    font-size: 1.05rem; color: rgba(255,255,255,0.8);
+    line-height: 1.8; margin-bottom: 40px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.25s ease both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: white; color: var(--green-deep);
+    font-weight: 600; font-size: 0.95rem;
+    padding: 14px 28px; border-radius: 100px;
+    text-decoration: none; transition: transform 0.25s, box-shadow 0.25s;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(0,0,0,0.25); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: white;
+    font-weight: 500; font-size: 0.95rem;
+    padding: 14px 28px; border-radius: 100px;
+    text-decoration: none; border: 2px solid rgba(255,255,255,0.5);
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.15); border-color: white; }
+
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 48px;
+    animation: fadeUp 0.8s 0.35s ease both;
+  }
+  .hero-stat-item { color: white; }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: white; display: block;
+  }
+  .hero-stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.65); }
+
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    animation: fadeIn 1s 0.3s ease both;
+  }
+
+  .hero-card-cluster {
+    position: relative; width: 360px; height: 380px;
+  }
+  .hc-main {
+    position: absolute; top: 20px; left: 20px; right: 20px;
+    background: rgba(255,255,255,0.12); backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 24px; padding: 32px;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+  .hc-icon-wrap {
+    width: 72px; height: 72px; border-radius: 20px;
+    background: rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hc-icon-wrap svg { width: 36px; height: 36px; stroke: white; fill: none; }
+  .hc-main h3 { color: white; font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; text-align: center; }
+  .hc-main p { color: rgba(255,255,255,0.7); font-size: 0.85rem; text-align: center; line-height: 1.6; }
+
+  .hc-pill {
+    position: absolute; background: white;
+    border-radius: 100px; padding: 10px 18px;
+    font-size: 0.78rem; font-weight: 600; color: var(--green-deep);
+    box-shadow: var(--shadow-md);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hc-pill-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .hc-pill-1 { bottom: 60px; left: -20px; }
+  .hc-pill-2 { bottom: 20px; right: 0px; }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 100px 5%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--green-bright); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before {
+    content: ''; display: block; width: 28px; height: 2px;
+    background: var(--green-bright); border-radius: 2px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700;
+    color: var(--text-dark); line-height: 1.2; margin-bottom: 16px;
+  }
+  .section-desc {
+    font-size: 1rem; color: var(--text-muted); line-height: 1.8;
+    max-width: 560px;
+  }
+  .section-head { margin-bottom: 56px; }
+  .section-head.center { text-align: center; }
+  .section-head.center .section-label { justify-content: center; }
+  .section-head.center .section-label::before { display: none; }
+  .section-head.center .section-desc { margin: 0 auto; }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--off-white); }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  }
+
+  .service-card {
+    background: white; border-radius: var(--radius);
+    padding: 36px 28px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(26,71,49,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--green-mid), var(--green-light));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.35s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    background: var(--green-faint);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+  }
+  .service-icon svg { width: 26px; height: 26px; stroke: var(--green-deep); fill: none; stroke-width: 1.8; }
+  .service-card h3 { font-size: 1.05rem; font-weight: 600; color: var(--text-dark); margin-bottom: 10px; }
+  .service-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+
+  /* ─── ABOUT ─── */
+  #about { background: white; }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-main-img {
+    width: 100%; border-radius: 24px;
+    background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-bright) 100%);
+    height: 420px; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .about-main-img svg { width: 140px; height: 140px; opacity: 0.25; }
+  .about-badge-box {
+    position: absolute; bottom: -24px; right: -24px;
+    background: white; border-radius: 16px; padding: 20px 24px;
+    box-shadow: var(--shadow-lg);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .abb-icon {
+    width: 48px; height: 48px; background: var(--green-faint);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  }
+  .abb-icon svg { width: 24px; height: 24px; stroke: var(--green-deep); fill: none; stroke-width: 1.8; }
+  .abb-text strong { display: block; font-size: 1.2rem; font-weight: 700; color: var(--green-deep); }
+  .abb-text span { font-size: 0.78rem; color: var(--text-muted); }
+
+  .about-content .section-desc { max-width: 100%; }
+  .about-points { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+  .about-point {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: var(--green-faint); border-radius: 12px; padding: 16px 20px;
+  }
+  .ap-icon {
+    width: 32px; height: 32px; min-width: 32px;
+    background: var(--green-pale); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ap-icon svg { width: 16px; height: 16px; stroke: var(--green-deep); fill: none; stroke-width: 2; }
+  .about-point strong { display: block; font-size: 0.9rem; font-weight: 600; color: var(--text-dark); }
+  .about-point p { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+  .about-btn-wrap { margin-top: 36px; }
+  .btn-green {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green-deep); color: white;
+    font-weight: 600; font-size: 0.92rem; padding: 13px 26px;
+    border-radius: 100px; text-decoration: none;
+    transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+    box-shadow: 0 6px 20px rgba(26,71,49,0.25);
+  }
+  .btn-green:hover { background: var(--green-bright); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(26,71,49,0.3); }
+
+  /* ─── PRODUCTS ─── */
+  #products { background: var(--off-white); }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  }
+  .product-card {
+    background: white; border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(26,71,49,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .product-img {
+    height: 180px; background: var(--green-pale);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .product-img svg { width: 60px; height: 60px; stroke: var(--green-mid); fill: none; stroke-width: 1.2; opacity: 0.7; }
+  .product-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--green-faint), var(--green-pale));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .product-card:hover .product-img-overlay { opacity: 1; }
+  .product-tag {
+    position: absolute; top: 14px; left: 14px;
+    background: var(--green-deep); color: white;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em;
+    padding: 4px 10px; border-radius: 100px;
+  }
+  .product-body { padding: 24px; }
+  .product-body h3 { font-size: 1rem; font-weight: 600; color: var(--text-dark); margin-bottom: 8px; }
+  .product-body p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+  .product-link {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 14px;
+    font-size: 0.82rem; font-weight: 600; color: var(--green-bright);
+    text-decoration: none; transition: gap 0.2s;
+  }
+  .product-link:hover { gap: 10px; }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials { background: white; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .testi-card {
+    background: var(--off-white); border-radius: var(--radius);
+    padding: 32px 28px; border: 1px solid rgba(26,71,49,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .testi-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .testi-stars { display: flex; gap: 4px; margin-bottom: 16px; }
+  .testi-stars svg { width: 16px; height: 16px; fill: #f4c542; stroke: none; }
+  .testi-text { font-size: 0.9rem; color: var(--text-body); line-height: 1.75; font-style: italic; margin-bottom: 20px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-weight: 700; color: white; font-size: 1.1rem;
+  }
+  .testi-author strong { display: block; font-size: 0.88rem; font-weight: 600; color: var(--text-dark); }
+  .testi-author span { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* ─── ABOUT PAGE SECTION ─── */
+  #about-page { background: white; }
+  .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 56px; }
+  .mv-card {
+    background: var(--off-white); border-radius: var(--radius);
+    padding: 40px 36px; border: 1px solid rgba(26,71,49,0.06);
+    position: relative; overflow: hidden;
+  }
+  .mv-card::after {
+    content: ''; position: absolute; bottom: -30px; right: -30px;
+    width: 120px; height: 120px; border-radius: 50%;
+    background: var(--green-pale); z-index: 0;
+  }
+  .mv-card > * { position: relative; z-index: 1; }
+  .mv-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: var(--green-pale); display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+  }
+  .mv-icon svg { width: 26px; height: 26px; stroke: var(--green-deep); fill: none; stroke-width: 1.8; }
+  .mv-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--text-dark); margin-bottom: 14px; }
+  .mv-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.8; }
+
+  .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 56px; }
+  .why-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    background: var(--off-white); border-radius: 12px; padding: 22px;
+    border: 1px solid rgba(26,71,49,0.06);
+    transition: background 0.25s;
+  }
+  .why-item:hover { background: var(--green-faint); }
+  .why-num {
+    font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700;
+    color: var(--green-pale); line-height: 1; min-width: 36px;
+  }
+  .why-item strong { display: block; font-size: 0.9rem; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+  .why-item p { font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--off-white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+  .contact-info { display: flex; flex-direction: column; gap: 24px; }
+  .ci-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: white; border-radius: 14px; padding: 22px;
+    box-shadow: var(--shadow-sm);
+  }
+  .ci-icon {
+    width: 44px; height: 44px; min-width: 44px; border-radius: 12px;
+    background: var(--green-faint); display: flex; align-items: center; justify-content: center;
+  }
+  .ci-icon svg { width: 20px; height: 20px; stroke: var(--green-deep); fill: none; stroke-width: 1.8; }
+  .ci-item strong { display: block; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 4px; }
+  .ci-item p, .ci-item a { font-size: 0.9rem; color: var(--text-dark); text-decoration: none; line-height: 1.6; }
+  .ci-item a:hover { color: var(--green-bright); }
+
+  .map-embed {
+    margin-top: 24px; border-radius: 16px; overflow: hidden;
+    box-shadow: var(--shadow-sm); height: 200px; background: var(--green-pale);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-muted); font-size: 0.85rem;
+    border: 1px solid rgba(26,71,49,0.1);
+  }
+  .map-embed iframe {
+    width: 100%; height: 100%; border: none;
+  }
+
+  .contact-form-wrap {
+    background: white; border-radius: 20px; padding: 44px;
+    box-shadow: var(--shadow-md);
+  }
+  .contact-form-wrap h3 {
+    font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700;
+    color: var(--text-dark); margin-bottom: 8px;
+  }
+  .contact-form-wrap > p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 32px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+  .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--text-body); }
+  .form-group input,
+  .form-group textarea {
+    padding: 12px 16px; border-radius: 10px;
+    border: 1.5px solid rgba(26,71,49,0.12);
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    color: var(--text-dark); background: var(--off-white);
+    transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--green-bright);
+    box-shadow: 0 0 0 3px rgba(64,145,108,0.12);
+    background: white;
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    width: 100%; padding: 14px; border-radius: 100px;
+    background: var(--green-deep); color: white;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 600;
+    border: none; cursor: pointer; transition: background 0.25s, transform 0.25s;
+    box-shadow: 0 6px 20px rgba(26,71,49,0.25);
+  }
+  .form-submit:hover { background: var(--green-bright); transform: translateY(-2px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--green-deep); color: white;
+    padding: 60px 5% 32px;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 48px; margin-bottom: 48px;
+  }
+  .footer-brand .nav-logo-text { color: white; font-size: 1.2rem; }
+  .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.75; margin-top: 14px; max-width: 260px; }
+  .footer-social { display: flex; gap: 12px; margin-top: 20px; }
+  .footer-social a {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .footer-social a:hover { background: rgba(255,255,255,0.2); }
+  .footer-social svg { width: 16px; height: 16px; stroke: white; fill: none; stroke-width: 2; }
+
+  .footer-col h4 {
+    font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--green-light); margin-bottom: 18px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a {
+    text-decoration: none; font-size: 0.88rem; color: rgba(255,255,255,0.65);
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: white; }
+  .footer-contact-item { display: flex; gap: 10px; margin-bottom: 12px; }
+  .footer-contact-item svg { width: 16px; height: 16px; stroke: var(--green-light); fill: none; stroke-width: 2; min-width: 16px; margin-top: 2px; }
+  .footer-contact-item span { font-size: 0.85rem; color: rgba(255,255,255,0.65); line-height: 1.5; }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.82rem; color: rgba(255,255,255,0.45);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .float { animation: float 4s ease-in-out infinite; }
+
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── GREEN BANNER ─── */
+  .green-banner {
+    background: linear-gradient(135deg, var(--green-deep), var(--green-bright));
+    padding: 80px 5%; text-align: center;
+  }
+  .green-banner-inner { max-width: 700px; margin: 0 auto; }
+  .green-banner h2 {
+    font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700; color: white; margin-bottom: 16px;
+  }
+  .green-banner p { font-size: 1rem; color: rgba(255,255,255,0.8); margin-bottom: 32px; line-height: 1.7; }
+  .green-banner .btn-primary { background: white; color: var(--green-deep); }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 1024px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 0 4%; }
+    .nav-links { display: none; flex-direction: column; gap: 0; position: fixed; top: 72px; left: 0; right: 0; bottom: 0; background: white; padding: 24px; overflow-y: auto; }
+    .nav-links.open { display: flex; }
+    .nav-links li { border-bottom: 1px solid rgba(26,71,49,0.06); }
+    .nav-links a { display: block; padding: 14px 0; font-size: 1.05rem; }
+    .hamburger { display: flex; }
+    section { padding: 72px 5%; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .mv-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+    .about-badge-box { bottom: -10px; right: 10px; }
+    .hero-stats { gap: 24px; }
+  }
+  @media (max-width: 500px) {
+    .products-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8 2 4 6 4 10c0 5 8 12 8 12s8-7 8-12c0-4-4-8-8-8zm0 10a2 2 0 110-4 2 2 0 010 4z"/></svg>
+    </div>
+    <div>
+      <div class="nav-logo-text">Steba Pharma</div>
+      <div class="nav-logo-sub">Pvt. Ltd.</div>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Trusted Pharmaceutical Partner
+      </div>
+      <h1 class="hero-title">Committed to<br><em>Better Health</em></h1>
+      <p class="hero-desc">Steba Pharma Pvt. Ltd. delivers high-quality pharmaceutical products with unwavering commitment to safety, innovation, and patient well-being.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 011.11 1.18 2 2 0 013.09.18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+          Contact Us
+        </a>
+        <a href="#products" class="btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12h6M9 16h6M17 21H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z"/></svg>
+          Our Products
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat-item">
+          <span class="hero-stat-num">500+</span>
+          <span class="hero-stat-label">Products</span>
+        </div>
+        <div class="hero-stat-item">
+          <span class="hero-stat-num">10+</span>
+          <span class="hero-stat-label">Years Experience</span>
+        </div>
+        <div class="hero-stat-item">
+          <span class="hero-stat-num">1000+</span>
+          <span class="hero-stat-label">Happy Clients</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-cluster float">
+        <div class="hc-main">
+          <div class="hc-icon-wrap">
+            <svg viewBox="0 0 24 24" stroke-width="1.6">
+              <path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/>
+              <path d="M8 12h8M12 8v8"/>
+            </svg>
+          </div>
+          <h3>Pharma Excellence</h3>
+          <p>ISO certified manufacturing with the highest quality standards for better patient outcomes</p>
+        </div>
+        <div class="hc-pill hc-pill-1">
+          <span class="hc-pill-dot" style="background:#40916c;"></span>
+          GMP Certified
+        </div>
+        <div class="hc-pill hc-pill-2">
+          <span class="hc-pill-dot" style="background:#f4c542;"></span>
+          WHO Compliant
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-head center">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Our Core Services</h2>
+      <p class="section-desc">We bring together quality, care, and expertise to deliver pharmaceutical solutions that make a real difference.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <h3>Quality Products</h3>
+        <p>Rigorous quality control at every step — from sourcing to delivery — ensuring safe and effective medicines.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>Trusted Manufacturing</h3>
+        <p>State-of-the-art GMP-certified manufacturing facilities adhering to the highest industry standards.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>Customer Care</h3>
+        <p>Dedicated support team available to assist healthcare providers and patients with product information and orders.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+        </div>
+        <h3>Innovation</h3>
+        <p>Continuously investing in R&D to develop cutting-edge formulations that address evolving healthcare needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT PREVIEW -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-main-img">
+          <svg viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="1">
+            <circle cx="50" cy="50" r="40"/>
+            <path d="M50 20v60M20 50h60"/>
+            <circle cx="50" cy="50" r="15"/>
+            <path d="M35 35l30 30M65 35L35 65"/>
+          </svg>
+        </div>
+        <div class="about-badge-box">
+          <div class="abb-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="abb-text">
+            <strong>ISO Certified</strong>
+            <span>Quality Assured</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-content reveal reveal-delay-1">
+        <div class="section-label">About Us</div>
+        <h2 class="section-title">Healing Lives Through Science & Care</h2>
+        <p class="section-desc">Steba Pharma Pvt. Ltd. is a trusted pharmaceutical company based in Nalasopara, committed to developing, manufacturing, and marketing high-quality medicines that improve patient lives across India.</p>
+        <div class="about-points">
+          <div class="about-point">
+            <div class="ap-icon">
+              <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 2a10 10 0 100 20A10 10 0 0012 2"/></svg>
+            </div>
+            <div>
+              <strong>Stringent Quality Standards</strong>
+              <p>Every product undergoes comprehensive testing before reaching patients.</p>
+            </div>
+          </div>
+          <div class="about-point">
+            <div class="ap-icon">
+              <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <div>
+              <strong>Pan-India Distribution Network</strong>
+              <p>Reaching healthcare providers and patients in every corner of the country.</p>
+            </div>
+          </div>
+          <div class="about-point">
+            <div class="ap-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <div>
+              <strong>Over a Decade of Trust</strong>
+              <p>Building lasting relationships with healthcare professionals and institutions.</p>
+            </div>
+          </div>
+        </div>
+        <div class="about-btn-wrap">
+          <a href="#about-page" class="btn-green">
+            Learn More
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-inner">
+    <div class="section-head center">
+      <div class="section-label">Our Portfolio</div>
+      <h2 class="section-title">Pharmaceutical Products</h2>
+      <p class="section-desc">A wide range of high-efficacy products covering diverse therapeutic categories for better patient care.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card reveal">
+        <div class="product-img">
+          <div class="product-img-overlay"></div>
+          <span class="product-tag">Antibiotics</span>
+          <svg viewBox="0 0 64 64" stroke-width="1"><rect x="20" y="10" width="24" height="44" rx="6"/><path d="M26 10V8a6 6 0 0112 0v2"/><circle cx="32" cy="32" r="6"/><path d="M32 26v12M26 32h12"/></svg>
+        </div>
+        <div class="product-body">
+          <h3>Amoxicillin 500mg Capsules</h3>
+          <p>Broad-spectrum antibiotic for bacterial infections. Available in strips and bulk packs.</p>
+          <a href="#contact" class="product-link">Enquire Now <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-img">
+          <div class="product-img-overlay"></div>
+          <span class="product-tag">Vitamins</span>
+          <svg viewBox="0 0 64 64" stroke-width="1"><circle cx="32" cy="32" r="20"/><path d="M22 32h20M32 22v20"/></svg>
+        </div>
+        <div class="product-body">
+          <h3>Vitamin D3 + B12 Tablets</h3>
+          <p>Essential combination for bone health, immunity, and energy metabolism.</p>
+          <a href="#contact" class="product-link">Enquire Now <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-img">
+          <div class="product-img-overlay"></div>
+          <span class="product-tag">Analgesics</span>
+          <svg viewBox="0 0 64 64" stroke-width="1"><ellipse cx="32" cy="32" rx="22" ry="14"/><line x1="10" y1="32" x2="54" y2="32"/></svg>
+        </div>
+        <div class="product-body">
+          <h3>Paracetamol 650mg Tablets</h3>
+          <p>Fast-acting pain relief and fever management for adults and children.</p>
+          <a href="#contact" class="product-link">Enquire Now <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-img">
+          <div class="product-img-overlay"></div>
+          <span class="product-tag">Cardiac</span>
+          <svg viewBox="0 0 64 64" stroke-width="1"><path d="M32 50s-20-14-20-26a12 12 0 0120-9 12 12 0 0120 9c0 12-20 26-20 26z"/></svg>
+        </div>
+        <div class="product-body">
+          <h3>Atorvastatin 10mg Tablets</h3>
+          <p>Cholesterol management medication for cardiovascular health and prevention.</p>
+          <a href="#contact" class="product-link">Enquire Now <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-img">
+          <div class="product-img-overlay"></div>
+          <span class="product-tag">Antacids</span>
+          <svg viewBox="0 0 64 64" stroke-width="1"><rect x="18" y="16" width="28" height="32" rx="8"/><path d="M24 32h16M32 24v16"/></svg>
+        </div>
+        <div class="product-body">
+          <h3>Pantoprazole 40mg Tablets</h3>
+          <p>Proton pump inhibitor for acid reflux, GERD, and gastric ulcer management.</p>
+          <a href="#contact" class="product-link">Enquire Now <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-img">
+          <div class="product-img-overlay"></div>
+          <span class="product-tag">Derma</span>
+          <svg viewBox="0 0 64 64" stroke-width="1"><path d="M16 48 Q32 16 48 48"/><circle cx="32" cy="30" r="8"/></svg>
+        </div>
+        <div class="product-body">
+          <h3>Clotrimazole Cream 1%</h3>
+          <p>Effective antifungal topical treatment for skin infections and dermatological conditions.</p>
+          <a href="#contact" class="product-link">Enquire Now <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT PAGE SECTION -->
+<section id="about-page" style="background: var(--off-white);">
+  <div class="section-inner">
+    <div class="section-head center">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">Who We Are</h2>
+      <p class="section-desc">Steba Pharma Pvt. Ltd. was founded with a singular purpose — to make quality healthcare accessible to everyone through trusted pharmaceutical solutions.</p>
+    </div>
+    <div class="mv-grid">
+      <div class="mv-card reveal">
+        <div class="mv-icon">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3>Our Mission</h3>
+        <p>To provide safe, effective, and affordable pharmaceutical products that empower healthcare professionals and improve patient quality of life across all regions of India.</p>
+      </div>
+      <div class="mv-card reveal reveal-delay-1">
+        <div class="mv-icon">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <h3>Our Vision</h3>
+        <p>To become India's most trusted pharmaceutical partner — driving health innovation, expanding access, and setting the benchmark for quality manufacturing in the industry.</p>
+      </div>
+    </div>
+    <div style="margin-top: 72px;">
+      <div class="section-head center">
+        <div class="section-label">Why Choose Us</div>
+        <h2 class="section-title">The Steba Advantage</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item reveal">
+          <span class="why-num">01</span>
+          <div>
+            <strong>GMP-Certified Facilities</strong>
+            <p>Manufacturing plants following Good Manufacturing Practices for consistent product quality.</p>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-1">
+          <span class="why-num">02</span>
+          <div>
+            <strong>Experienced Leadership</strong>
+            <p>Guided by a team with decades of pharmaceutical industry knowledge and expertise.</p>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-2">
+          <span class="why-num">03</span>
+          <div>
+            <strong>Wide Product Range</strong>
+            <p>500+ products spanning multiple therapeutic categories for comprehensive healthcare coverage.</p>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-3">
+          <span class="why-num">04</span>
+          <div>
+            <strong>Reliable Supply Chain</strong>
+            <p>Pan-India distribution ensuring timely product availability for healthcare providers.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <span class="why-num">05</span>
+          <div>
+            <strong>Customer-Centric Approach</strong>
+            <p>Dedicated customer care team providing responsive support and product guidance.</p>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-1">
+          <span class="why-num">06</span>
+          <div>
+            <strong>Affordable Pricing</strong>
+            <p>Competitive pricing without compromising on quality — making healthcare accessible to all.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="section-head center">
+      <div class="section-label">Testimonials</div>
+      <h2 class="section-title">Trusted by Healthcare Professionals</h2>
+      <p class="section-desc">What doctors, pharmacists, and healthcare providers say about Steba Pharma products and service.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="testi-text">"Steba Pharma's products have been consistently reliable in my practice. The quality and efficacy are commendable, and the response time from their team is excellent."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">D</div>
+          <div>
+            <strong>Dr. Ramesh Patil</strong>
+            <span>General Physician, Thane</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="testi-text">"As a pharmacist, I appreciate the consistent quality and timely delivery from Steba Pharma. My customers are always satisfied with their products. Highly recommended."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div>
+            <strong>Suresh Mehta</strong>
+            <span>Pharmacist, Nalasopara</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="testi-text">"The support from Arun and the Steba Pharma team has been outstanding. Their customer care is prompt and professional — a partner you can always count on."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">P</div>
+          <div>
+            <strong>Dr. Priya Sharma</strong>
+            <span>Pediatrician, Palghar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="green-banner">
+  <div class="green-banner-inner reveal">
+    <h2>Ready to Partner with Us?</h2>
+    <p>Join thousands of healthcare professionals who trust Steba Pharma for quality pharmaceutical products. Reach out today and let's build a healthier tomorrow together.</p>
+    <a href="#contact" class="btn-primary">
+      Get In Touch
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-head center">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-desc">Have questions about our products or interested in partnering with us? We'd love to hear from you.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="ci-item">
+          <div class="ci-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <strong>Our Address</strong>
+            <p>Corporate Office No. 217, Reliable Prestige No. 1, Achole Road, Nalasopara (E), Palghar – 401209</p>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 011.11 1.18 2 2 0 013.09.18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+          </div>
+          <div>
+            <strong>Phone</strong>
+            <a href="tel:8446860567">84468 60567</a>
+            <p style="font-size:0.8rem;color:var(--text-muted);margin-top:2px;">Customer Care: 8446660567</p>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:stebapharma@gmail.com">stebapharma@gmail.com</a>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          </div>
+          <div>
+            <strong>Website</strong>
+            <a href="https://www.stebapharma.in" target="_blank">www.stebapharma.in</a>
+          </div>
+        </div>
+        <div class="map-embed">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.5!2d72.831!3d19.428!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sNalasopara%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1234567890"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+      <div class="contact-form-wrap reveal reveal-delay-1">
+        <h3>Send Us a Message</h3>
+        <p>Fill in the form below and our team will get back to you within 24 hours.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">Full Name</label>
+            <input type="text" id="fname" placeholder="Dr. Ramesh Kumar">
+          </div>
+          <div class="form-group">
+            <label for="fphone">Phone Number</label>
+            <input type="tel" id="fphone" placeholder="+91 98765 43210">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="femail">Email Address</label>
+          <input type="email" id="femail" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label for="fmsg">Your Message</label>
+          <textarea id="fmsg" placeholder="I'd like to enquire about your products..."></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit()">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="nav-logo-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8 2 4 6 4 10c0 5 8 12 8 12s8-7 8-12c0-4-4-8-8-8zm0 10a2 2 0 110-4 2 2 0 010 4z"/></svg>
+          </div>
+          <div>
+            <div class="nav-logo-text">Steba Pharma</div>
+            <div class="nav-logo-sub" style="color:rgba(255,255,255,0.5);">Pvt. Ltd.</div>
+          </div>
+        </div>
+        <p>Committed to Better Health. Providing quality pharmaceutical products that make a real difference in patient lives across India.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter">
+            <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+          </a>
+          <a href="mailto:stebapharma@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#products">Antibiotics</a></li>
+          <li><a href="#products">Vitamins & Supplements</a></li>
+          <li><a href="#products">Cardiac Care</a></li>
+          <li><a href="#products">Analgesics</a></li>
+          <li><a href="#products">Dermatology</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Corporate Office No. 217, Reliable Prestige, Nalasopara (E), Palghar – 401209</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 011.11 1.18 2 2 0 013.09.18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+          <span>84468 60567</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>stebapharma@gmail.com</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Steba Pharma Pvt. Ltd. All rights reserved.</span>
+      <span>Designed with ❤ for Better Health</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll shadow
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Hamburger toggle
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Close nav on link click
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Contact form handler
+  function handleSubmit() {
+    const name = document.getElementById('fname').value;
+    const email = document.getElementById('femail').value;
+    if (!name || !email) {
+      alert('Please fill in your name and email.');
+      return;
+    }
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = 'var(--green-bright)';
+    setTimeout(() => {
+      btn.textContent = 'Send Message';
+      btn.style.background = '';
+      document.getElementById('fname').value = '';
+      document.getElementById('fphone').value = '';
+      document.getElementById('femail').value = '';
+      document.getElementById('fmsg').value = '';
+    }, 3000);
+  }
+</script>
+</body>
+</html>
